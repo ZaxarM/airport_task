@@ -1,0 +1,54 @@
+# Пути к данным
+data_path: "data/"
+dynamic_rules_file: "dynamic_v1.xlsx"
+static_rules_file: "static_rules.xlsx"
+flights_file: "test_flights_input_data.xlsx"
+
+# Параметры оптимизации
+max_tugs: 10
+tug_duration: 10  # минуты
+time_horizon: 5   # дни
+time_step: 15     # минуты
+
+# Параметры solver'а
+solver_cnt_vs: 10
+is_parallel: false
+time_limit: 180
+num_search_workers: 8
+random_seed: 42
+relative_gap_limit: 0.02
+absolute_gap_limit: 0.0
+cp_model_presolve: true
+cp_model_probing_level: 1
+linearization_level: 0
+search_branching: "PORTFOLIO"
+use_lns: true
+use_feasibility_pump: true
+use_neighbor_restrictions: true
+use_tug_constraints: true
+max_deterministic_time: 0.0
+log_search_progress: false
+
+# Профиль CP-SAT tuned (меняются только параметры решателя, структура модели не меняется)
+cp_sat_tuned_profile: "aggressive"   # aggressive | balanced
+cp_sat_tuned_relative_gap: 0.03
+cp_sat_tuned_absolute_gap: 2.0
+cp_sat_tuned_max_deterministic_time: 0.0
+cp_sat_tuned_stop_after_first_solution: false
+cp_sat_tuned_max_conflicts: 0
+cp_sat_tuned_max_quality_loss_pct: 1.5
+
+# Дополнительные параметры
+log_level: "INFO"
+output_dir: "results"
+
+# Временные параметры
+start_date: "2023-08-21 00:00:00"
+
+# Параметры визуализации
+plot:
+  figure_size:
+    width: 12
+    height: 6
+  colormap: "tab20"
+  grid_alpha: 0.7
